@@ -29,45 +29,51 @@ export default function Hero({ onOpenWaitlist }: HeroProps) {
         <div className="absolute inset-0 opacity-[0.03] [background-image:radial-gradient(circle_at_center,white_0.8px,transparent_0.8px)] [background-size:3px_3px]" />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-20 lg:py-24">
-        <motion.p
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: 'easeOut' }}
-          className="max-w-3xl text-sm tracking-[0.08em] text-white/80 sm:text-base"
-        >
-          The rebels. The loudmouths. The ones who looked at the playbook and set it on fire.
-        </motion.p>
+      <div className="relative z-10 mx-auto flex w-full flex-col items-center px-4 py-24 text-center sm:px-6 sm:py-32 md:py-40">
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: 'easeOut' }}
+            className="mx-auto max-w-3xl text-center text-sm tracking-[0.08em] text-white/80 leading-relaxed sm:text-base"
+          >
+            The rebels. The loudmouths. The ones who looked at the playbook and set it on fire.
+          </motion.p>
 
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.965, y: 14 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.14, ease: 'easeOut' }}
-          className={cn('mt-12 font-display italic text-8xl font-semibold leading-[0.88] tracking-[0.01em] text-white sm:text-[9rem] lg:text-[11rem]')}
-          style={{ textShadow: '0 0 26px rgba(255, 106, 0, 0.18), 0 4px 20px rgba(0, 0, 0, 0.5)' }}
-        >
-          UnFounders
-        </motion.h1>
+          <div className="w-full max-w-full px-4 flex justify-center overflow-hidden">
+            <motion.h1
+              initial={{ opacity: 0, scale: 0.965, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.14, ease: 'easeOut' }}
+              className={cn('mt-8 whitespace-nowrap text-center font-display italic text-[42px] font-semibold leading-tight tracking-[0.01em] text-white sm:text-5xl md:mt-12 md:text-7xl lg:text-[110px]')}
+              style={{ textShadow: '0 0 26px rgba(255, 106, 0, 0.18), 0 4px 20px rgba(0, 0, 0, 0.5)' }}
+            >
+              UnFounders
+            </motion.h1>
+          </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
-          className="mt-8 max-w-xl font-sans text-sm text-white/55 sm:text-base"
-        >
-          A movement for builders who think differently.
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
+            className="mx-auto mt-6 max-w-xl text-center font-sans text-sm sm:text-base md:mt-8 md:text-lg text-gray-400"
+          >
+            A movement for builders who think differently.
+          </motion.p>
 
-        <motion.button
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.42, ease: 'easeOut' }}
-          onClick={onOpenWaitlist}
-          type="button"
-          className="mt-10 h-14 rounded-md bg-gradient-to-r from-[#ff6a00] to-[#ff3c00] px-9 text-base font-medium text-white shadow-[0_0_0_rgba(255,106,0,0)] transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_26px_rgba(255,106,0,0.45)]"
-        >
-          Ready to Unfollow the Rules?
-        </motion.button>
+          <div className="mt-8 flex justify-center md:mt-10">
+            <motion.button
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.42, ease: 'easeOut' }}
+              onClick={onOpenWaitlist}
+              type="button"
+              className="h-14 w-full sm:w-auto rounded-md bg-gradient-to-r from-[#ff6a00] to-[#ff3c00] px-9 text-base font-medium text-white shadow-[0_0_0_rgba(255,106,0,0)] transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_26px_rgba(255,106,0,0.45)]"
+            >
+              Ready to Unfollow the Rules?
+            </motion.button>
+          </div>
+        </div>
       </div>
     </section>
   );
