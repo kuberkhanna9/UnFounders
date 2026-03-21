@@ -1,7 +1,5 @@
 'use client';
 
-import Image from 'next/image';
-
 type NavbarProps = {
   onOpenWaitlist: () => void;
 };
@@ -15,14 +13,10 @@ export default function Navbar({ onOpenWaitlist }: NavbarProps) {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/40 backdrop-blur-xl">
       <nav className="mx-auto flex h-24 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <button onClick={() => goTo('hero')} className="flex items-center gap-2 transition hover:opacity-80">
-          <Image
-            src="/Logo_bgless.png"
-            alt="Unfounders"
-            width={420}
-            height={126}
-            priority
-            className="h-20 w-auto max-w-none"
-          />
+          <span className="flex items-center tracking-wide text-sm sm:text-base md:text-lg lg:text-xl font-semibold leading-none">
+            <span className="bg-gradient-to-r from-[#ff6a00] to-[#ff4500] bg-clip-text text-transparent">UN</span>
+            <span className="text-white">FOUNDERS</span>
+          </span>
         </button>
 
         <div className="hidden items-center gap-8 md:flex">

@@ -40,13 +40,14 @@ export default function Hero({ onOpenWaitlist }: HeroProps) {
             The rebels. The loudmouths. The ones who looked at the playbook and set it on fire.
           </motion.p>
 
-          <div className="w-full max-w-full px-4 flex justify-center overflow-hidden">
+          <div className="relative w-full max-w-full px-4 flex justify-center overflow-hidden">
+            <div className="pointer-events-none absolute inset-0 mx-auto max-w-2xl rounded-full bg-orange-500/30 blur-3xl opacity-30" />
             <motion.h1
               initial={{ opacity: 0, scale: 0.965, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.14, ease: 'easeOut' }}
-              className={cn('mt-8 whitespace-nowrap text-center font-display italic text-[42px] font-semibold leading-tight tracking-[0.01em] text-white sm:text-5xl md:mt-12 md:text-7xl lg:text-[110px]')}
-              style={{ textShadow: '0 0 26px rgba(255, 106, 0, 0.18), 0 4px 20px rgba(0, 0, 0, 0.5)' }}
+              className={cn('relative z-10 mt-8 whitespace-nowrap text-center font-display italic text-[42px] font-semibold leading-tight tracking-[0.01em] bg-gradient-to-r from-white via-orange-200 to-orange-500 bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(255,106,0,0.4)] sm:text-5xl md:mt-12 md:text-7xl lg:text-[110px]')}
+              style={{ textShadow: '0 4px 20px rgba(0, 0, 0, 0.5)' }}
             >
               UnFounders
             </motion.h1>
