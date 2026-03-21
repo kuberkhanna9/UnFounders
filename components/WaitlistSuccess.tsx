@@ -10,7 +10,7 @@ type WaitlistSuccessProps = {
 
 export default function WaitlistSuccess({ referenceNumber, waitlistPosition, onClose }: WaitlistSuccessProps) {
   const [copied, setCopied] = useState(false);
-  const referralLink = `unfounders.in/ref/${referenceNumber}`;
+  const referralLink = `https://www.unfounders.in/ref/${referenceNumber}`;
 
   const copyToClipboard = async () => {
     try {

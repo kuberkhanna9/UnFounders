@@ -19,8 +19,51 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: 'UnFounders — A movement for builders who think differently',
-  description: 'Join the waitlist for UnFounders. Limited drops. Exclusive access.',
+  metadataBase: new URL('https://www.unfounders.in/'),
+  title: 'Unfounders — A Movement for Builders Who Think Differently',
+  description:
+    'Unfounders is a community and movement for founders, builders, and creators who reject the conventional path and build differently.',
+  keywords: [
+    'Unfounders',
+    'startup founders',
+    'entrepreneurship community',
+    'startup culture',
+    'builder community',
+    'founders network',
+    'startup movement',
+    'indie founders',
+    'startup India',
+  ],
+  authors: [{ name: 'Unfounders' }],
+  openGraph: {
+    title: 'Unfounders',
+    description: 'A movement for builders who think differently.',
+    url: 'https://www.unfounders.in/',
+    siteName: 'Unfounders',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+      },
+    ],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Unfounders',
+    description: 'A movement for builders who think differently.',
+    images: ['/og-image.png'],
+  },
+};
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Unfounders',
+  url: 'https://www.unfounders.in/',
+  description: 'A movement and community for founders and builders.',
+  sameAs: ['https://instagram.com/yourhandle'],
 };
 
 export default function RootLayout({
@@ -31,6 +74,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={cn(inter.className, inter.variable, playfairDisplay.variable, 'font-sans')}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         {children}
         <SpeedInsights />
       </body>
