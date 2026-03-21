@@ -42,7 +42,7 @@ export default function Hero({ onOpenWaitlist }: HeroProps) {
 
           <div className="relative w-full max-w-full px-4 flex justify-center overflow-hidden">
             <div className="pointer-events-none absolute inset-0 mx-auto max-w-2xl rounded-full bg-orange-500/30 blur-3xl opacity-30" />
-            <motion.h1
+            <motion.p
               initial={{ opacity: 0, scale: 0.965, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.14, ease: 'easeOut' }}
@@ -50,7 +50,7 @@ export default function Hero({ onOpenWaitlist }: HeroProps) {
               style={{ textShadow: '0 4px 20px rgba(0, 0, 0, 0.5)' }}
             >
               UnFounders
-            </motion.h1>
+            </motion.p>
           </div>
 
           <motion.p

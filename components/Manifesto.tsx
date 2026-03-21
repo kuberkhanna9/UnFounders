@@ -43,14 +43,14 @@ export default function Manifesto() {
 
       {/* Content - positioned above background */}
       <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
-        <motion.p
+        <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: isInView ? (punchlineRevealed ? 0.55 : 0.78) : 0, y: isInView ? 0 : 16 }}
           transition={{ duration: 0.9, ease: 'easeOut' }}
           className="text-4xl font-semibold leading-tight tracking-[0.03em] text-white/80 sm:text-6xl lg:text-7xl"
         >
           Some people follow the path.
-        </motion.p>
+        </motion.h2>
 
         <motion.div
           initial={{ opacity: 0, scaleX: 0.6 }}
@@ -91,7 +91,7 @@ export default function Manifesto() {
             />
           </motion.div>
 
-          <motion.p
+          <motion.h3
             initial={{ opacity: 0, y: 16, scale: 0.94 }}
             animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 16, scale: isInView ? 1 : 0.94 }}
             transition={{ duration: 0.75, delay: 0.5, ease: 'easeOut' }}
@@ -108,7 +108,7 @@ export default function Manifesto() {
             onMouseLeave={() => setIsHovered(false)}
           >
             Unfounders is for the second kind.
-          </motion.p>
+          </motion.h3>
         </div>
       </div>
 

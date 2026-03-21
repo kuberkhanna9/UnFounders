@@ -49,7 +49,7 @@ export default function About() {
 
         <div className="mt-14 space-y-5 sm:space-y-7">
           {manifestoLines.map((line, index) => (
-            <motion.p
+            <motion.h3
               key={line}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -58,7 +58,7 @@ export default function About() {
               className="mx-auto max-w-3xl text-xl font-medium tracking-tight text-white/75 transition-all duration-300 hover:text-white hover:[text-shadow:0_0_24px_rgba(255,106,0,0.38)] sm:text-2xl lg:text-3xl"
             >
               {line}
-            </motion.p>
+            </motion.h3>
           ))}
         </div>
       </div>

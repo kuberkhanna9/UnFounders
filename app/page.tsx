@@ -16,6 +16,7 @@ export default function Home() {
 
   return (
     <main className="relative overflow-hidden bg-black">
+      <h1 className="sr-only">Unfounders — A movement for startup founders and builders</h1>
       <div className="grain-overlay pointer-events-none fixed inset-0 z-0" />
       <div className="relative z-10">
         <Navbar onOpenWaitlist={() => setIsWaitlistOpen(true)} />
@@ -43,7 +44,7 @@ export default function Home() {
             traditional paths and build differently.
           </p>
 
-          <h2>Who is Unfounders for?</h2>
+          <h2>Who is it for?</h2>
           <p>
             It is for startup founders, indie hackers, entrepreneurs, and creators who want to innovate, break rules,
             and build impactful products.
