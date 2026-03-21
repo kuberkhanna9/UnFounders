@@ -63,7 +63,7 @@ const organizationJsonLd = {
   name: 'Unfounders',
   url: 'https://www.unfounders.in/',
   description: 'A movement and community for founders and builders.',
-  sameAs: ['https://instagram.com/yourhandle'],
+  sameAs: ['https://instagram.com/unfounders.in'],
 };
 
 export default function RootLayout({
