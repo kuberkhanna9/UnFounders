@@ -23,6 +23,7 @@ type WaitlistSubmission = {
   website: string;
   state: string;
   city: string;
+  referralCode?: string | null;
 };
 
 type WaitlistApiResponse = {
@@ -188,6 +189,7 @@ export default function WaitlistForm({ onSuccess }: WaitlistFormProps) {
         website: form.startupWebsite.trim(),
         state: form.state,
         city: form.city.trim(),
+        referralCode: typeof window !== 'undefined' ? localStorage.getItem('referralCode') : null,
       };
 
       const savedSubmission = await submitWaitlistEntry(payload);

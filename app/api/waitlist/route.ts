@@ -10,11 +10,53 @@ type WaitlistPayload = {
   startupName?: string;
   socialHandle?: string;
   website?: string;
+  referralCode?: string | null;
 };
 
 const generateReferenceId = () => {
   const randomFiveDigit = Math.floor(10000 + Math.random() * 90000);
   return `UNF-${randomFiveDigit}`;
+};
+
+const normalizeReferralCode = (value?: string | null) => {
+  if (typeof value !== 'string') {
+    return null;
+  }
+
+  const trimmed = value.trim().toUpperCase();
+  if (!/^UNF-\d{5}$/.test(trimmed)) {
+    return null;
+  }
+
+  return trimmed;
+};
+
+const creditReferrer = async (
+  supabase: ReturnType<typeof getSupabaseServer>,
+  referredBy: string,
+) => {
+  try {
+    const { data: referrer, error: referrerError } = await supabase
+      .from('waitlist')
+      .select('id, referral_count')
+      .eq('referral_code', referredBy)
+      .maybeSingle();
+
+    if (referrerError || !referrer) {
+      return;
+    }
+
+    const { error: updateError } = await supabase
+      .from('waitlist')
+      .update({ referral_count: (referrer.referral_count ?? 0) + 1 })
+      .eq('id', referrer.id);
+
+    if (updateError) {
+      console.warn('Referral count update failed:', updateError.message);
+    }
+  } catch (error) {
+    console.warn('Referral crediting skipped:', error);
+  }
 };
 
 const WAITLIST_START_POSITION = 10;
@@ -33,6 +75,7 @@ export async function POST(request: Request) {
       startupName = '',
       socialHandle = '',
       website = '',
+      referralCode = null,
     } = body;
 
     if (
@@ -56,6 +99,7 @@ export async function POST(request: Request) {
     const supabase = getSupabaseServer();
 
     const normalizedEmail = email.trim().toLowerCase();
+    const normalizedReferralCode = normalizeReferralCode(referralCode);
 
     let waitlistPosition = WAITLIST_START_POSITION;
     let insertError: { code?: string; message: string; details?: string } | null = null;
@@ -86,10 +130,16 @@ export async function POST(request: Request) {
         social_handle: socialHandle.trim() || null,
         website: website.trim() || null,
         reference_id: referenceId,
+        referral_code: referenceId,
+        referred_by: normalizedReferralCode,
         waitlist_position: waitlistPosition,
       });
 
       if (!error) {
+        if (normalizedReferralCode) {
+          await creditReferrer(supabase, normalizedReferralCode);
+        }
+
         return NextResponse.json(
           {
             referenceId,
@@ -115,7 +165,12 @@ export async function POST(request: Request) {
           );
         }
 
-        if (error.message.toLowerCase().includes('waitlist_position') && attempt < 2) {
+        if (
+          (error.message.toLowerCase().includes('waitlist_position') ||
+            error.message.toLowerCase().includes('reference_id') ||
+            error.message.toLowerCase().includes('referral_code')) &&
+          attempt < 2
+        ) {
           continue;
         }
       }
